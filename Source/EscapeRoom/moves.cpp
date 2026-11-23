@@ -21,7 +21,7 @@ void Umoves::BeginPlay()
 
 	// ...
 	startLocation = GetOwner()->GetActorLocation();
-	targetLocation = startLocation + moveOffset;
+	SetShouldMove(false);
 	
 }
 
@@ -43,5 +43,23 @@ void Umoves::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponent
 
 	}
 	// ...
+}
+
+void Umoves::SetShouldMove(bool moveValue)
+{
+	ShouldMove = moveValue;
+	if (ShouldMove)
+	{
+		targetLocation = startLocation + moveOffset;
+	}
+	else
+	{
+		targetLocation = startLocation;
+	}
+}
+
+bool Umoves::GetShould() const
+{
+	return ShouldMove;
 }
 

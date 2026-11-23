@@ -33,6 +33,9 @@ public:
 	UPROPERTY(VisibleAnywhere)
 	bool istrigger = false;
 
+	UPROPERTY(VisibleAnywhere)
+	int32 activatorCount = 0;
+
 	UPROPERTY(EditAnywhere)
 	AActor* moveActor;
 

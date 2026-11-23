@@ -24,6 +24,14 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
+	void SetShouldMove(bool moveValue);
+
+	bool GetShould() const;
+
+private:
+	UPROPERTY(EditAnywhere)
+	bool ShouldMove = false;
+
 	UPROPERTY(EditAnywhere) //Este te deja actualizar en el juego.
 	FVector moveOffset;
 
