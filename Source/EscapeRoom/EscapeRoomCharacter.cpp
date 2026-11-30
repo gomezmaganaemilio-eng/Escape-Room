@@ -148,6 +148,32 @@ void AEscapeRoomCharacter::DoInteract()
 				currentItem->Destroy();
 			}
 		}
+		else if (hitActor->ActorHasTag("Lock"))
+		{
+			ALock* lockItem = Cast<ALock>(hitActor);
+			if (lockItem)
+			{
+				if (!lockItem->GetIsKEyPlaced())
+				{
+					int32 itemRemove = Inventory.RemoveSingle(lockItem->keyItemNAme);
+					if (itemRemove)
+					{
+						lockItem->SetIsKeyPlace(true);
+						GEngine->AddOnScreenDebugMessage(1, 5, FColor::Green, TEXT("Item remove from inventory"));
+					}
+					else
+					{
+						GEngine->AddOnScreenDebugMessage(1, 5, FColor::Green, TEXT("Item not found"));
+
+					}
+				}
+				else
+				{
+					Inventory.Add(lockItem->keyItemNAme);
+					lockItem->SetIsKeyPlace(false);
+				}
+			}
+		}
 	}
 
 	UE_LOG(LogTemp, Display, TEXT("U Interact!!!"));
